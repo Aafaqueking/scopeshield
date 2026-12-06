@@ -5,7 +5,7 @@
 Built solo for CodeAstra India 2026 (Agentic AI track) by Shaikh Aafaque.
 
 - Live app: `https://scopeshield-rust.vercel.app/`
-- Source code: `https://github.com/YOUR-USERNAME/scopeshield`
+- Source code: `https://github.com/Aafaqueking/scopeshield.git`
 
 ---
 
