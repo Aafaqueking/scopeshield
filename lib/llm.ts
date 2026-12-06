@@ -11,7 +11,7 @@ function parseJson(raw: string): unknown {
 
 async function callGemini(text: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await fetch(url, {

@@ -9,16 +9,11 @@ export const ModelOutputSchema = z.object({
       status: z.enum(["confirmed", "unclear", "missing"]),
       original_quote: z.string(),
       explanation: z.string(),
+      question: z.string().default(""),
+      priority: z.enum(["high", "medium", "low"]).catch("medium"),
     })
   ),
   deliverables: z.array(z.object({ item: z.string(), based_on: z.string() })),
-  client_questions: z.array(
-    z.object({
-      question: z.string(),
-      priority: z.enum(["high", "medium", "low"]),
-      reason: z.string(),
-    })
-  ),
   vague_terms: z.array(z.string()),
 });
 export type ModelOutput = z.infer<typeof ModelOutputSchema>;
@@ -38,8 +33,10 @@ export const GEMINI_SCHEMA = {
           status: { type: "string", enum: ["confirmed", "unclear", "missing"] },
           original_quote: { type: "string" },
           explanation: { type: "string" },
+          question: { type: "string" },
+          priority: { type: "string", enum: ["high", "medium", "low"] },
         },
-        required: ["requirement", "status", "original_quote", "explanation"],
+        required: ["requirement", "status", "original_quote", "explanation", "question", "priority"],
       },
     },
     deliverables: {
@@ -50,26 +47,7 @@ export const GEMINI_SCHEMA = {
         required: ["item", "based_on"],
       },
     },
-    client_questions: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          question: { type: "string" },
-          priority: { type: "string", enum: ["high", "medium", "low"] },
-          reason: { type: "string" },
-        },
-        required: ["question", "priority", "reason"],
-      },
-    },
     vague_terms: { type: "array", items: { type: "string" } },
   },
-  required: [
-    "is_project_request",
-    "project_summary",
-    "requirements",
-    "deliverables",
-    "client_questions",
-    "vague_terms",
-  ],
+  required: ["is_project_request", "project_summary", "requirements", "deliverables", "vague_terms"],
 };
