@@ -4,8 +4,9 @@
 
 Built solo for CodeAstra India 2026 (Agentic AI track) by Shaikh Aafaque.
 
-- Live app: `https://YOUR-APP.vercel.app` (replacing after deployment complete)
-- Source code: `https://github.com/YOUR-USERNAME/scopeshield`
+- Live app: **[https://scopeshield-rust.vercel.app/](https://scopeshield-rust.vercel.app/)**
+
+- Source code: `https://github.com/Aafaqueking/scopeshield.git`
 
 ---
 
@@ -121,7 +122,7 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 
 # Optional fallback provider
 GROQ_API_KEY=
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
 Start the app:
