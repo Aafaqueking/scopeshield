@@ -38,6 +38,9 @@ It also produces a deliverables checklist, a prioritised list of questions to se
 - Every Unclear and Missing item is guaranteed to get a client question, ordered by priority
 - Deliverables checklist you can tick, edit, add to and remove from
 - Every item is editable: change wording, change status, add or remove items
+- Dashboard summary cards and a completeness ring to track confirmed, unclear, and missing requirements at a glance
+- Light, Dark, and System themes that persist across visits
+- Responsive layout: mobile bottom navigation and a desktop sidebar
 - Copy the client questions or the full brief as Markdown, including the quoted original request
 - Three built-in example requests for quick testing
 - Input limits, a per-IP rate limit and a clear error message when the AI service is busy
@@ -57,6 +60,7 @@ The model is never trusted. The server checks everything before the user sees it
 8. **Missing means missing.** Missing items cannot carry quotes. The prompt forbids inventing budgets, deadlines, technologies, features or deliverables.
 9. **Prompt-injection resistance.** The client message is wrapped in tags and treated as data. Instructions inside it are ignored.
 10. **Temperature 0** for repeatable output.
+11. **Fact preservation.** The model is strictly prevented from altering verified live-site details, budgets, or deadlines. Deterministic guard text stays as it is to ensure existing facts are never overwritten by AI generation.
 
 The checks are implemented in `lib/span.ts` and `lib/verify.ts`.
 
@@ -99,7 +103,8 @@ app/
   layout.tsx, page.tsx   Page and state
   globals.css            Styles
 components/              RequestForm, MarkedRequest, RequirementGroup,
-                         Deliverables, Questions, BriefPreview, CopyButton
+                         Deliverables, Questions, BriefPreview, CopyButton,
+                         ThemeToggle
 lib/
   llm.ts                 Gemini and Groq calls, fallback
   prompt.ts              System prompt
