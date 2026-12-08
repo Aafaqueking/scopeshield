@@ -14,22 +14,28 @@ interface Props {
 }
 
 export default function RequestForm({ text, setText, onSubmit, loading }: Props) {
+  const tooShort = text.trim().length < 20;
   return (
-    <section aria-labelledby="req-label" className="panel">
-      <label id="req-label" htmlFor="req" className="label">
+    <section aria-labelledby="req-label" className="card form-card">
+      <label id="req-label" htmlFor="req" className="form-label">
         Client request
       </label>
       <textarea
         id="req"
-        className="input big"
+        className="input textarea"
         rows={7}
         value={text}
         maxLength={12000}
         onChange={(e) => setText(e.target.value)}
+        aria-describedby="req-count"
         placeholder="Paste the email, DM or marketplace message exactly as the client sent it."
       />
-      <div className="row between">
-        <div className="row wrap">
+      <p id="req-count" className="form-meta">
+        <span>{text.length.toLocaleString("en-US")} / 12,000 characters</span>
+        {tooShort && <span>Minimum 20 characters</span>}
+      </p>
+      <div className="form-actions">
+        <div className="chips">
           <span className="muted small">Try an example:</span>
           {EXAMPLES.map((ex, i) => (
             <button key={i} type="button" className="chip" onClick={() => setText(ex)}>
@@ -37,11 +43,21 @@ export default function RequestForm({ text, setText, onSubmit, loading }: Props)
             </button>
           ))}
         </div>
-        <button type="button" className="btn primary" onClick={onSubmit} disabled={loading || text.trim().length < 20}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={onSubmit}
+          disabled={loading || tooShort}
+          aria-busy={loading}
+        >
+          {loading && <span className="spinner" aria-hidden="true" />}
           {loading ? "Checking the request" : "Check this request"}
         </button>
       </div>
-      <p className="muted small">
+      <p role="status" className="sr-only">
+        {loading ? "Checking the request. This can take several seconds." : ""}
+      </p>
+      <p className="muted small disclaimer">
         Do not paste confidential client details. The text is sent to an AI service on a free plan.
       </p>
     </section>

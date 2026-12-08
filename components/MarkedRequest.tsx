@@ -28,6 +28,7 @@ export default function MarkedRequest({
   const parts: ReactNode[] = [];
   let pos = 0;
   marks.forEach((m, i) => {
+    // Overlapping marks are skipped, so a span is never drawn twice.
     if (m.start < pos) return;
     if (m.start > pos) parts.push(text.slice(pos, m.start));
     parts.push(
@@ -40,8 +41,8 @@ export default function MarkedRequest({
   parts.push(text.slice(pos));
 
   return (
-    <section className="panel sticky" aria-labelledby="marked-title">
-      <h2 id="marked-title" className="h2">
+    <section className="card" aria-labelledby="marked-title">
+      <h2 id="marked-title" className="panel-title">
         What the client wrote
       </h2>
       <p className="marked">{parts}</p>
@@ -52,7 +53,7 @@ export default function MarkedRequest({
         <li>
           <mark className="mk mk-unclear">Shaded</mark> unclear or vague wording
         </li>
-        <li>Anything not marked was not said. Missing items are listed on the right.</li>
+        <li>Anything not marked was not said. Missing items are listed in the Missing section.</li>
       </ul>
     </section>
   );
