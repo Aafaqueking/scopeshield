@@ -120,8 +120,10 @@ export function verify(text: string, out: ModelOutput, provider: string): Analys
   }
 
   // A start date is not a deadline. If no delivery date is covered anywhere, add it.
+  const START_WORDS = /\b(start|starting|begin|beginning|kick-?off)\b/i;
   const covers = (d: Draft) =>
-    DEADLINE_NAME.test(d.requirement) || (d.status !== "missing" && TIME_WORDS.test(d.original_quote));
+    (DEADLINE_NAME.test(d.requirement) && !START_WORDS.test(d.requirement)) ||
+    (d.status !== "missing" && TIME_WORDS.test(d.original_quote));
   if (!drafts.some(covers)) {
     drafts.push({
       requirement: "Delivery deadline",

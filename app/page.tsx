@@ -267,7 +267,7 @@ export default function Home() {
             <path d="M9 12l2 2 4-4" />
           </svg>
           <span className="brand-name">ScopeShield</span>
-          <span className="pill">v9.0</span>
+          <span className="pill">Round 2</span>
         </div>
         <nav aria-label="Sections">
           <ul className="nav-list">

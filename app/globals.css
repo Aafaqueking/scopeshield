@@ -1,4 +1,4 @@
-/* ScopeShield design system. One UI inspired. Every colour comes from a variable below. */
+/* ScopeShield design system. Every colour comes from a variable below. */
 
 :root,
 [data-theme="light"] {
@@ -957,6 +957,7 @@ select.input {
   }
   .brand {
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 4px 8px;
   }
